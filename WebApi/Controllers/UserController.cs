@@ -1,14 +1,16 @@
-﻿using System;
+﻿using BusinessEntities;
+using Core.Services.Users;
+using System;
 using System.Linq;
 using System.Net.Http;
 using System.Web.Http;
-using BusinessEntities;
-using Core.Services.Users;
+using WebApi.App_Start;
 using WebApi.Models.Users;
 
 namespace WebApi.Controllers
 {
     [RoutePrefix("users")]
+    [ContextInitialize]
     public class UserController : BaseApiController
     {
         private readonly ICreateUserService _createUserService;
@@ -28,7 +30,12 @@ namespace WebApi.Controllers
         [HttpPost]
         public HttpResponseMessage CreateUser(Guid userId, [FromBody] UserModel model)
         {
-            var user = _createUserService.Create(userId, model.Name, model.Email, model.Type, model.AnnualSalary, model.Tags);
+            if (!ModelState.IsValid)
+            {
+                return InvalidRequest(ModelState);
+            }
+
+            var user = _createUserService.Create(userId, model.Name, model.Email, model.Age, model.Type, model.AnnualSalary, model.Tags);
             return Found(new UserData(user));
         }
 
@@ -36,13 +43,21 @@ namespace WebApi.Controllers
         [HttpPost]
         public HttpResponseMessage UpdateUser(Guid userId, [FromBody] UserModel model)
         {
+            if (!ModelState.IsValid)
+            {
+                return InvalidRequest(ModelState);
+            }
+
             var user = _getUserService.GetUser(userId);
+
             if (user == null)
             {
                 return DoesNotExist();
             }
-            _updateUserService.Update(user, model.Name, model.Email, model.Type, model.AnnualSalary, model.Tags);
+
+            _updateUserService.Update(user, model.Name, model.Email, model.Age, model.Type, model.AnnualSalary, model.Tags);
             return Found(new UserData(user));
+
         }
 
         [Route("{userId:guid}/delete")]
@@ -55,7 +70,7 @@ namespace WebApi.Controllers
                 return DoesNotExist();
             }
             _deleteUserService.Delete(user);
-            return Found();
+            return Found("User deleted successfully");
         }
 
         [Route("{userId:guid}")]
@@ -82,14 +97,26 @@ namespace WebApi.Controllers
         public HttpResponseMessage DeleteAllUsers()
         {
             _deleteUserService.DeleteAll();
-            return Found();
+            return Found("All users have been deleted successfully.");
         }
 
         [Route("list/tag")]
         [HttpGet]
         public HttpResponseMessage GetUsersByTag(string tag)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(tag))
+                return InvalidRequest("Tag is required");
+
+            var users = _getUserService.GetUsersByTag(tag)
+                        .Select(q => new UserData(q))
+                        .ToList();
+
+            if (!users.Any())
+            {
+                return DoesNotExist();
+            }
+
+            return Found(users);
         }
     }
 }

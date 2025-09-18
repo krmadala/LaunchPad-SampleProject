@@ -1,6 +1,4 @@
-﻿using System.Web.Http;
-using System.Web.Http.Filters;
-using Common;
+﻿using Common;
 using Core;
 using Data;
 using Newtonsoft.Json;
@@ -9,7 +7,10 @@ using Newtonsoft.Json.Serialization;
 using SimpleInjector;
 using SimpleInjector.Integration.WebApi;
 using SimpleInjector.Lifestyles;
+using System.Net.Http;
+using System.Web.Http;
 using WebApi.App_Start;
+using WebApi.Infrastructure;
 
 namespace WebApi
 {
@@ -28,6 +29,7 @@ namespace WebApi
             CoreConfiguration.Initialize(container, lifestyle);
 
             container.RegisterWebApiControllers(config);
+            container.Register<ContextInitializeAttribute>(Lifestyle.Scoped);
 
             container.Verify();
 
@@ -50,10 +52,7 @@ namespace WebApi
                                        new { id = RouteParameter.Optional }
                                       );
 
-            config.Filters.AddRange(new IFilter[]
-                                    {
-                                        new ContextInitializeAttribute()
-                                    });
+            config.Filters.Add(new ApiExceptionFilter());
         }
     }
 }

@@ -8,7 +8,7 @@ namespace WebApi.App_Start
 {
     [AttributeUsage(AttributeTargets.Class)]
     public class ContextInitializeAttribute : ActionFilterAttribute
-    {
+    {       
         public override void OnActionExecuted(HttpActionExecutedContext actionExecutedContext)
         {
             var container = GlobalConfiguration.Configuration.DependencyResolver;

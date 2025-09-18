@@ -52,6 +52,13 @@ namespace Data.Repositories
             return query.ToList();
         }
 
+        public IEnumerable<User> GetByTag(string tag)
+        {
+            var query = _documentSession.Advanced.DocumentQuery<User, UsersListIndex>()
+                        .WhereEquals("Tags", (string)tag);            
+            return query.ToList();
+        }
+
         public void DeleteAll()
         {
             base.DeleteAll<UsersListIndex>();
