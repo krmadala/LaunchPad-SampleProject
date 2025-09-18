@@ -62,7 +62,7 @@ namespace BusinessEntities
         {
             if (string.IsNullOrEmpty(email))
             {
-                throw new ArgumentNullException("Name was not provided.");
+                throw new ArgumentNullException("Email was not provided.");
             }
             _email = email;
         }
@@ -74,12 +74,12 @@ namespace BusinessEntities
 
         public void SetAge(int age)
         {
-            _email = _name;
+            _age = age;
         }
 
         public void SetMonthlySalary(decimal? monthlySalary)
         {
-            _monthlySalary = monthlySalary;
+            _monthlySalary = Math.Round(monthlySalary.HasValue?monthlySalary.Value:0);
         }
 
         public void SetTags(IEnumerable<string> tags)
