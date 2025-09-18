@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "13e66f88-dd30-47c9-a8a1-eac98c1a63aa",
+		"_postman_id": "1bd07b13-a4b3-4a04-80f7-31690c282c98",
 		"name": "LendingPad-SampleProject",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "12975732"
@@ -306,7 +306,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{  \r\n  \"name\": \"Samsung galaxy v3\",\r\n  \"description\": \"Mobile device\",\r\n  \"price\": 11.0,\r\n  \"quantity\": 12,\r\n  \"category\": \"Default\",\r\n  \"status\": \"Active\"\r\n}",
+									"raw": "{  \r\n  \"name\": \"Samsung galaxy v3\",\r\n  \"description\": \"Mobile device\",\r\n  \"price\": 11.0,\r\n  \"quantity\": 12,\r\n  \"category\":1,\r\n  \"status\": 1\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -335,7 +335,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{  \r\n  \"name\": \"Vivo v2.0\",\r\n  \"description\": \"Vivo device\",\r\n  \"price\": 22.0,\r\n  \"quantity\": 40,\r\n  \"category\": \"2\",\r\n  \"status\": \"1\"\r\n}",
+									"raw": "{  \r\n  \"name\": \"Vivo v2.0\",\r\n  \"description\": \"Vivo device\",\r\n  \"price\": 22.0,\r\n  \"quantity\": 40,\r\n  \"category\": 2,\r\n  \"status\": 1\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -403,7 +403,7 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "http://localhost:49834/products/list?skip=0&take=20&name=Vivo v2.0",
+									"raw": "http://localhost:49834/products/list?skip=0&take=20",
 									"protocol": "http",
 									"host": [
 										"localhost"
@@ -421,10 +421,6 @@
 										{
 											"key": "take",
 											"value": "20"
-										},
-										{
-											"key": "name",
-											"value": "Vivo v2.0"
 										}
 									]
 								}
