@@ -11,7 +11,7 @@ namespace BusinessEntities
         private Guid _productId;        
         private decimal _price;
         private int _quantity;
-        private decimal? _totalPrice;
+        private decimal _totalPrice;
         private OrderStatus _orderStatus = OrderStatus.Initiated;        
         
         public Guid Id
@@ -29,7 +29,7 @@ namespace BusinessEntities
             get => _price;
             private set => _price = value;
         }
-        public decimal? TotalPrice
+        public decimal TotalPrice
         {
             get => _totalPrice;
             private set => _totalPrice = value;
