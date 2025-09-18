@@ -25,7 +25,7 @@ namespace Core.Services.Products
 
             if (existProduct != null)
             {
-                throw new ArgumentException("Product with the given Id already exists.");
+                throw new ArgumentException("Product with the given id already exists.");
             }
 
             Product product = new Product()
