@@ -8,7 +8,7 @@ namespace WebApi.Models.Orders
     public class OrderModel
     {
         public Guid Id { get; set; }
-        [Required(ErrorMessage = "Product ID is required")]
+        [Required(ErrorMessage = "Product id is required")]
         public Guid ProductId { get; set; }
         [Required(ErrorMessage = "Quantity is required")]
         public int Quantity { get; set; }

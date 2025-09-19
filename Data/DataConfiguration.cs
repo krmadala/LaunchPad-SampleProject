@@ -31,8 +31,8 @@ namespace Data
                                    return session;
                                }, lifestyle);
 
-            container.RegisterSingleton<InMemoryStore>();           
-
+            container.RegisterSingleton<InMemoryStore>();
+            container.Register<IInMemorySession, InMemorySession>(Lifestyle.Scoped);
         }
 
         private static IDocumentStore InitializeDocumentStore(Assembly assembly, bool createIndexes)

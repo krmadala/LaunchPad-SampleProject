@@ -30,6 +30,7 @@ namespace WebApi
 
             container.RegisterWebApiControllers(config);
             container.Register<ContextInitializeAttribute>(Lifestyle.Scoped);
+            container.Register<InMemoryActionFilterAttribute>(Lifestyle.Scoped);
 
             container.Verify();
 

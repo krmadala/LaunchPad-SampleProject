@@ -180,6 +180,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Infrastructure\ApiExceptionFilter.cs" />
+    <Compile Include="Infrastructure\InMemoryActionfilterAttribute.cs" />
     <Compile Include="Models\EnumData.cs" />
     <Compile Include="Models\IdObjectData.cs" />
     <Compile Include="Models\Orders\OrderModel.cs" />

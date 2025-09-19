@@ -11,31 +11,32 @@ namespace Data.Repositories
     [AutoRegister]
     public class OrderRepository : IOrderRepository
     {
-        private readonly InMemoryStore _memoryStore;
+        private readonly IInMemorySession _session;
 
-        public OrderRepository(InMemoryStore memoryStore)
+        public OrderRepository(IInMemorySession session)
         {
-            _memoryStore = memoryStore;
+            _session = session;
         }
         public Order Save(Order entity)
          {
-            _memoryStore.Orders.Add(entity);
+            _session.Add(entity);
             return entity;
          }
 
         public bool Delete(Order entity)
         {
-          return _memoryStore.Orders.Remove(entity);           
+            _session.Delete<Order>(entity.Id);
+            return true;
         }
 
         public Order Get(Guid id)
         {
-           return _memoryStore.Orders.FirstOrDefault(p => p.Id == id);
+            return _session.Get<Order>(id);
         }
 
         public IEnumerable<Order> GetOrders(Guid? orderId = null, Guid? productId = null, OrderStatus? status = null)
         {
-            var query = _memoryStore.Orders.AsQueryable();
+            var query = _session.GetAll<Order>().AsQueryable();
 
             if (orderId.HasValue)
                 query = query.Where(p => p.Id == orderId.Value);
@@ -50,7 +51,7 @@ namespace Data.Repositories
 
         public bool DeleteAll()
         {
-            _memoryStore.Orders.Clear();
+            _session.DeleteAll<Order>();
             return true;
         }
 

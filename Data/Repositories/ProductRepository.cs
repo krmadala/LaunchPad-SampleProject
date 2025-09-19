@@ -15,32 +15,34 @@ namespace Data.Repositories
     [AutoRegister]
     public class ProductRepository : IProductRepository
     {
-        private readonly InMemoryStore _memoryStore;
+        private readonly IInMemorySession _session;
 
-        public ProductRepository(InMemoryStore memoryStore)
+        public ProductRepository(IInMemorySession session)
         {
-            _memoryStore = memoryStore;
+            _session = session;
         }
 
-         public Product Save(Product entity)
+        public Product Save(Product entity)
         {
-            _memoryStore.Products.Add(entity);
+            _session.Add(entity);
             return entity;
         }
 
         public bool Delete(Product entity)
         {
-           return _memoryStore.Products.Remove(entity);
+            _session.Delete<Product>(entity.Id);
+            return true;
         }
 
         public Product Get(Guid id)
         {
-           return _memoryStore.Products.FirstOrDefault(p => p.Id == id);
+           return _session.Get<Product>(id);
+            
         }
 
         public IEnumerable<Product> GetProducts(Guid? id = null, string name = null, CategoryTypes? category = null, ProductStatus? status = null)
         {
-            return _memoryStore.Products
+            return _session.GetAll<Product>()
                      .Where(p =>
                          (!id.HasValue || p.Id == id.Value) &&
                          (string.IsNullOrWhiteSpace(name) || p.Name.Equals(name, StringComparison.OrdinalIgnoreCase)) &&
@@ -52,7 +54,7 @@ namespace Data.Repositories
         }
         public bool DeleteAll()
         {
-            _memoryStore.Products.Clear();
+            _session.DeleteAll<Product>();
             return true;
         }
 

@@ -4,6 +4,7 @@ using System;
 using System.Linq;
 using System.Net.Http;
 using System.Web.Http;
+using WebApi.Infrastructure;
 using WebApi.Models;
 using WebApi.Models.Orders;
 
@@ -11,6 +12,7 @@ using WebApi.Models.Orders;
 namespace WebApi.Controllers
 {
     [RoutePrefix("orders")]
+    [InMemoryActionFilter]
     public class OrderController : BaseApiController
     {
         private readonly ICreateOrderService _createOrderService;
